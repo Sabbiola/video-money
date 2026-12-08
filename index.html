@@ -41,6 +41,14 @@
     <li><strong>Confirm and publish</strong>The video file is sent to TikTok only after the owner ticks the confirmation box and presses "Publish to TikTok" (Content Posting API, Direct Post). The tool then checks the status until TikTok reports the post as published.</li>
   </ol>
 
+  <h2>How it works with YouTube</h2>
+  <ol class="steps">
+    <li><strong>Connect a channel</strong>The owner presses "Connect" and signs in on Google's own page, choosing the channel. The tool reads the channel title so the screen can show which channel is connected.</li>
+    <li><strong>Approve the video</strong>The owner watches the finished video in the tool and approves it. Nothing is uploaded before that.</li>
+    <li><strong>Upload at the scheduled time</strong>The video, its title, description, cover image and subtitles are sent with the YouTube Data API. Once a day the tool reads the views and watch time of the owner's own videos with the YouTube Analytics API to compare the owner's formats.</li>
+  </ol>
+  <p>Video Money uses the YouTube API Services: see the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and our <a href="privacy.html#youtube">Privacy Policy</a>.</p>
+
   <h2>What it does not do</h2>
   <ul>
     <li>It does not post anything without a confirmation from the account owner for that specific video.</li>
@@ -51,7 +59,7 @@
   </ul>
 
   <h2>Where the data stays</h2>
-  <p>The access tokens TikTok issues are kept in a file on the owner's computer and are used only to talk to TikTok's official API. Disconnecting an account in the tool deletes its tokens. The <a href="privacy.html">Privacy Policy</a> lists every piece of data involved.</p>
+  <p>The access tokens TikTok, Google and Meta issue are kept in a file on the owner's computer and are used only to talk to their official APIs. Disconnecting an account in the tool deletes its tokens. The <a href="privacy.html">Privacy Policy</a> lists every piece of data involved.</p>
 
   <h2>Contact</h2>
   <p>Questions about the tool or about these pages: <a href="mailto:evildenmondevil@gmail.com">evildenmondevil@gmail.com</a>.</p>

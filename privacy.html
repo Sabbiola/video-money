@@ -40,22 +40,43 @@
   </table></div>
   <p>The tool does not read videos, comments, messages, follower lists or any information about other TikTok users.</p>
 
+  <h2 id="youtube">YouTube (YouTube API Services)</h2>
+  <p>Video Money uses the <strong>YouTube API Services</strong> to upload the owner's videos to the owner's own YouTube channels and to read the statistics of those videos. By connecting a YouTube channel to the tool, the owner agrees to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Data obtained through the YouTube API Services is also subject to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Data</th><th>Where it comes from</th><th>What it is used for</th><th>Where it is kept</th></tr></thead>
+    <tbody>
+      <tr><td>Access token and refresh token</td><td>Google, after the channel owner signs in on Google's page and agrees (scopes <code>youtube.upload</code>, <code>youtube.force-ssl</code>, <code>yt-analytics.readonly</code>)</td><td>Calling the YouTube Data API and the YouTube Analytics API for that channel</td><td>A file on the owner's computer</td></tr>
+      <tr><td>Channel ID and channel title</td><td>YouTube Data API (<code>channels.list</code>, own channel only)</td><td>Showing which channel is connected</td><td>The same file</td></tr>
+      <tr><td>Video file, title, description, tags, cover image and subtitles</td><td>Made on the owner's computer</td><td>Sent to YouTube when the owner approves the video (<code>videos.insert</code>, <code>thumbnails.set</code>, <code>captions.insert</code>)</td><td>The owner's computer; a copy goes to YouTube</td></tr>
+      <tr><td>Video ID and processing status</td><td>YouTube Data API (<code>videos.list</code>, own videos only)</td><td>Showing whether the upload went through</td><td>A file next to the video on the owner's computer</td></tr>
+      <tr><td>Views, average percentage viewed, shares and subscribers gained per video; channel subscriber count; minutes watched in the last 12 months</td><td>YouTube Analytics API and <code>channels.list</code>, own channel and own videos only</td><td>A weekly report that compares the owner's own video formats</td><td>A spreadsheet on the owner's computer, refreshed every day while the tool is running</td></tr>
+    </tbody>
+  </table></div>
+  <p>The tool does not read other channels, other people's videos, comments, messages or subscriber lists. It does not use cookies or similar technology on any device.</p>
+
+  <h2 id="instagram">Instagram</h2>
+  <p>For Instagram the tool uses Meta's official Instagram API with Facebook Login. It keeps on the owner's computer the Page access token, the Instagram account ID and username, the IDs of the owner's own posts and their statistics (views, shares, average watch time, follower count), and sends Meta the video and caption the owner approved.</p>
+
   <h2>Who receives data</h2>
   <ul>
     <li><strong>TikTok</strong> receives the video, the caption and the post settings when the owner publishes.</li>
-    <li><strong>No one else</strong> receives data obtained from TikTok. It is not sold, shared, used for advertising or used to train AI models.</li>
-    <li>To make a video, the script text is sent to an AI writing assistant and to a text-to-speech service. That text is written for publication and contains no data obtained from TikTok.</li>
+    <li><strong>YouTube</strong> receives the video, its title, description, tags, cover image and subtitles when the owner publishes.</li>
+    <li><strong>Instagram</strong> receives the video and the caption when the owner publishes.</li>
+    <li><strong>No one else</strong> receives data obtained from TikTok, YouTube or Instagram. It is not sold, shared, used for advertising or used to train AI models.</li>
+    <li>To make a video, the script text is sent to an AI writing assistant and to a text-to-speech service. That text is written for publication and contains no data obtained from any platform.</li>
   </ul>
 
   <h2>How long data is kept and how to remove it</h2>
   <ul>
     <li>Tokens are kept until the owner presses "Disconnect" in the tool, which deletes them, or until they expire.</li>
-    <li>Access can also be withdrawn at any time in the TikTok app, under Settings and privacy, Security and permissions, Manage app permissions.</li>
-    <li>Post identifiers stay with the video's files until the owner deletes them.</li>
+    <li>TikTok access can also be withdrawn at any time in the TikTok app, under Settings and privacy, Security and permissions, Manage app permissions.</li>
+    <li>Google and YouTube access can also be withdrawn at any time from the <a href="https://security.google.com/settings/security/permissions">Google security settings page</a> (Third-party apps with account access).</li>
+    <li>Instagram access can be withdrawn in Facebook Settings, Business integrations.</li>
+    <li>Post identifiers and statistics stay on the owner's computer until the owner deletes them.</li>
   </ul>
 
   <h2>Security</h2>
-  <p>Tokens and the app's client secret are stored only on the owner's computer, are never placed in a public repository, and are sent only to TikTok's official API over HTTPS. The tool's control panel accepts connections only from the same computer.</p>
+  <p>Tokens and the apps' client secrets are stored only on the owner's computer, are never placed in a public repository, and are sent only to the platforms' official APIs over HTTPS. The tool's control panel accepts connections only from the same computer.</p>
 
   <h2>This website</h2>
   <p>These pages are static. They set no cookies, run no scripts and load nothing from third parties. The company hosting the pages may keep standard server logs, such as IP address and time of the request.</p>
